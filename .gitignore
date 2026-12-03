@@ -1,0 +1,8 @@
+.venv/
+bin/
+__pycache__/
+dist/
+build/
+build_bin/
+instalador/
+*.spec
