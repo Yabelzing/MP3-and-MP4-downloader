@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -31,3 +34,12 @@ jobs:
           name: MP3eMP4Downloader-Setup
           path: instalador/MP3eMP4Downloader-Setup.exe
           if-no-files-found: error
+
+      - name: Publicar na página de Releases
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: MP3 e MP4 Downloader v1.0.${{ github.run_number }}
+          body: Baixe o arquivo MP3eMP4Downloader-Setup.exe abaixo e dê dois cliques para instalar.
+          files: instalador/MP3eMP4Downloader-Setup.exe
